@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap'); /* importing the font from google fonts */
+html, body { /* setting the margin and padding to 0 and set background color to gray */
+  margin: 0;
+  padding: 0;
+  background: rgb(250, 248, 246); 
+}
+
+canvas { /* setting the canvas to block so that it takes up the full width of its container and starts on a new line */
+  display: block;
+}
+
+.home-page {
+  font-family: "Space Grotesk", sans-serif;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.navigation-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 64px;
+    z-index: 300;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: 0 16px;
+}
+
+.button-menu {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    z-index: 320;
+}
+
+#top {
+    transform: translateX(-64px) translateY(8px) rotate(-45deg);
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 100%;
+    height: 3px;
+    background-color: #000;
+    outline: 2px solid rgb(250, 248, 246);
+    transform-origin: center center;
+    transition: transform 180ms ease;
+}
+
+#bottom {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 100%;
+    height: 3px;
+    background-color: #000;
+    outline: 2px solid rgb(250, 248, 246);
+    z-index: 30;
+    transform: translateY(8px) translateX(-64px) rotate(45deg);
+    transform-origin: center center;
+    transition: transform 180ms ease;
+}
+
+.button-menu.is-close #top {
+  transform: translateX(-64px) translateY(0) rotate(0);
+}
+
+.button-menu.is-close #bottom {
+  transform: translateY(12px) translateX(-64px) rotate(0);
+}
+
+.canvas-title {
+  position: static;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  color: #000;
+  z-index: 320;
+  pointer-events: auto;
+  text-decoration: none;
+  cursor: pointer;
+  transform: translate(64px, 0); 
+}

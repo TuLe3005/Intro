@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap'); /* importing the font from google fonts */
+
+html, body { /* setting the margin and padding to 0 and set background color to gray */
+  margin: 0;
+  padding: 0;
+  background: rgb(250, 248, 246); 
+}
+
+canvas { /* setting the canvas to block so that it takes up the full width of its container and starts on a new line */
+  display: block;
+}
+
+.home-page canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.home-page {
+  font-family: "Space Grotesk", sans-serif;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.bus-stop {
+    position: absolute; /* setting the position of the bus stop images to absolute so that they can be positioned anywhere on the page */
+    left: 50%;
+    top: 50%;
+    z-index: 15; 
+    transform: translate(-50%, -50%) scale(0.23); /* centering the bus stop images on the page */
+    pointer-events: none; /* making the bus stop images non-interactive */
+}
+
+#board {
+    transform: translate(45%, -42.5%) scale(0.23); ; /* positioning the board image to the right of the center of the page */
+    transform-origin: center center;
+    will-change: transform;
+    transition: transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    pointer-events: auto;
+    cursor: pointer; /* making the board image interactive and changing the cursor to a pointer when hovering over it */
+}
+
+#board:hover {
+    transform: translate(45%, -42.5%) scale(0.25); /* scaling up the board image slightly when hovering over it */
+}
+
+#signage {
+    transform: translate(-151%, -45.5%) scale(0.23); /* positioning the signage image to the left of the center of the page */ 
+}
+
+.overall-image {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  z-index: 15;
+  transform: translate(-50%, -50%);
+}
+
+#note-right {
+    transform: translate(-13%, 200%) scale(0.18);
+}
+#note-left {
+    transform: translate(-94%, 530%) scale(0.18);
+}
+#logo {
+    transform: translate(-50%, 275%) scale(0.15);
+}
+.pin-spacer { /*AI generated*/
+  pointer-events: none !important;
+}
+
+.home-link {
+  position: fixed;
+  left: 50%;
+  top: 56vh; 
+  transform: translateX(-5.9vw) translateY(2vh);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  max-width: calc(100vw - (16px * 2));
+  padding: 8px 12px;
+  border: 1px solid #111;
+  background: #fbc650;
+  color: #111;
+  text-decoration: none;
+  font-size: 16px; 
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.home-link::after {
+  content: "";
+  display: block;
+  width: 0; 
+  height: 16px;
+  margin-left: 0;
+  
+  background: url("../a2_assets/arrow.svg") center / contain no-repeat;
+  opacity: 0;
+  transform: translateX(0);
+  
+  transition: width 180ms ease, margin-left 180ms ease, opacity 180ms ease, transform 180ms ease, filter 140ms ease;
+}
+
+.home-link:hover {
+  background: #111;
+  color: #fff;
+}
+
+.home-link:hover::after {
+  width: 16px; 
+  margin-left: 8px;
+  opacity: 1;
+  transform: translateX(0);
+  filter: invert(1);
+}
+
+.canvas-title {
+  position: static;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  color: #000;
+  z-index: 320;
+  pointer-events: auto;
+  text-decoration: none;
+  cursor: pointer;
+  transform: translate(64px, 0); 
+}
+
+.navigation-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 64px;
+    z-index: 300;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: 0 16px;
+}
+
+.button-menu {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    z-index: 320;
+}
+
+#top {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 100%;
+    height: 3px;
+    background-color: #000;
+    outline: 2px solid rgb(238, 235, 224);
+    transform: translateX(-64px);
+    transform-origin: center center;
+    transition: transform 180ms ease;
+}
+
+#bottom {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 100%;
+    height: 3px;
+    background-color: #000;
+    outline: 2px solid rgb(238, 235, 224);
+    z-index: 30;
+    transform: translateY(12px) translateX(-64px);
+    transform-origin: center center;
+    transition: transform 180ms ease;
+}
+
+.button-menu.is-open #top {
+  transform: translateX(-64px) translateY(8px) rotate(-45deg);
+}
+
+.button-menu.is-open #bottom {
+  transform: translateY(8px) translateX(-64px) rotate(45deg);
+}
+
+.sound {
+  position: fixed;
+  left: 93%;
+  top: 90vh; 
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  max-width: calc(100vw - (16px * 2));
+  white-space: nowrap;
+  padding: 8px 12px;
+  border: 1px solid #111;
+  background: rgb(250, 248, 245); 
+  color: #111;
+  text-decoration: none;
+  font-size: clamp(14px, 1.02vw, 17px);
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.sound::after {
+  content: 'Unmute';
+  transition: width 180ms ease, margin-left 180ms ease, opacity 180ms ease, transform 180ms ease, filter 140ms ease;
+}
+
+.sound.is-open::after {
+  content: "Mute";
+}
+
+.sound.is-open {
+  opacity: 1;
+  transform: translateX(0);
+  filter: invert(1);
+  transition: width 180ms ease, margin-left 180ms ease, opacity 180ms ease, transform 180ms ease, filter 140ms ease;
+}
+
+.scroll-navigation {
+  position: fixed;
+  left: 50%;
+  top: 90vh;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+  font-size: 16px;
+  font-weight: 500;
+  width: 300px;
+  height: 24px;
+}
+
+.message {
+  position: absolute;
+  opacity: 0;
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+}
+
+.sound-on {
+  animation-name: showSound;
+}
+
+.scroll-down {
+  animation-name: showScroll;
+}
+
+@keyframes showSound {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+@keyframes showScroll {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  50% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}

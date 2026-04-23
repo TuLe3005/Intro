@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/addons/p5.sound.min.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </head>
+  <body class="home-page">
+    <div class = "navigation-bar">
+        <a class="canvas-title" href="index.html">Not All Paths Are The Same</a>
+        <div class="button-menu">
+            <div id="top"></div>
+            <div id="bottom"></div>
+        </div>
+    </div>
+    
+    <div class="overall-image">
+        <img class="bus-stop" id="bus" src="a2_assets/bus-stop.png"/>
+        <img class="bus-stop" id="board" src="a2_assets/board.png"/>
+        <img class="bus-stop" id="signage" src="a2_assets/bus-signage.png"/>
+    </div>
+    <img class="bus-stop" id="note-right" src="a2_assets/right-note.png"/>
+    <img class="bus-stop" id="note-left" src="a2_assets/left-note.png"/>
+    <img class="bus-stop" id="logo" src="a2_assets/logo.svg"/>
+
+    <a class="home-link" href="main page/map.html">Understand different paths</a>
+    <a class="sound"></a>
+    
+    <div class="scroll-navigation">
+  <span class="message sound-on">Best experience with sound on</span>
+  <span class="message scroll-down">Scroll down</span>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+    <script src="interaction-file.js"></script>
+  </body>
+</html>
